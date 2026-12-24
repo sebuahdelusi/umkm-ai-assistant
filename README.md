@@ -52,13 +52,16 @@ Pelanggan -> Chat web (Next.js) -> API (FastAPI)
 
 ## Status
 
-Tahap fondasi. Repo dan dokumen contoh sudah disiapkan, mesin jawaban
-RAG adalah tahap berikutnya. Urutan pengerjaan:
+Tahap fondasi backend. Repo, dokumen contoh, dan backend FastAPI dasar
+sudah disiapkan. Mesin jawaban RAG adalah tahap berikutnya. Urutan
+pengerjaan:
 
 1. Fondasi repo dan dokumen contoh bisnis. Selesai.
-2. Ingest dokumen, embedding, dan endpoint chat bersitasi.
-3. Chat web, alur booking, handoff, dan dashboard admin.
-4. Evaluasi 30 pertanyaan uji, workflow n8n, dan video demo.
+2. Fondasi backend FastAPI: konfigurasi, endpoint kesehatan, dan tes.
+   Selesai, lihat `backend/README.md`.
+3. Ingest dokumen, embedding, dan endpoint chat bersitasi.
+4. Chat web, alur booking, handoff, dan dashboard admin.
+5. Evaluasi 30 pertanyaan uji, workflow n8n, dan video demo.
 
 ## Prinsip
 
