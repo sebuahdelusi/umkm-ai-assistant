@@ -1,43 +1,44 @@
 # UMKM AI Assistant
 
-Chatbot untuk usaha kecil yang jawabannya diambil dari dokumen usaha
-itu sendiri. Misalnya pelanggan tanya harga servis atau jam buka,
-bot jawab dari daftar harga dan info yang sudah dimasukkan admin,
-sekalian dikasih sumbernya. Kalau pertanyaannya tidak ada di dokumen,
-bot tidak ngarang, tapi diteruskan ke admin.
+A chatbot for small businesses that answers from the business's own
+documents. If a customer asks about a price or opening hours, the bot
+answers from the price list and info the admin put in, and shows where
+the answer came from. If the answer is not in the documents, it does
+not make one up. It passes the chat to the admin instead.
 
-Buat contoh saya pakai bengkel fiktif, Bengkel Berkah Motor di
-Yogyakarta. Dokumennya ada di `data/contoh-bengkel/`, isinya profil,
-daftar layanan dan harga, jam operasional, garansi, cara booking,
-dan FAQ. Nama, alamat, sama harganya contoh semua.
+For the demo I'm using a fictional motorbike workshop, Bengkel Berkah
+Motor in Yogyakarta. The documents are in `data/contoh-bengkel/`:
+profile, services and prices, opening hours, warranty, how to book,
+and an FAQ. The name, address, and prices are all made up.
 
-Rencananya nanti pelanggan juga bisa booking lewat chat, terus
-bookingnya masuk ke dashboard admin. Bagian itu belum dibuat.
+Later on customers should also be able to book through the chat, with
+the booking showing up in an admin dashboard. That part is not built
+yet.
 
 ## Stack
 
-- Next.js buat frontend dan dashboard
-- FastAPI buat backend
-- PostgreSQL + pgvector buat simpan dokumen dan embedding
-- n8n buat notifikasi booking ke admin
+- Next.js for the frontend and dashboard
+- FastAPI for the backend
+- PostgreSQL + pgvector for documents and embeddings
+- n8n for booking notifications to the admin
 
-LLM-nya nanti bisa diganti-ganti (DeepSeek, Qwen, dll). Buat
-sekarang masih mode mock biar bisa dites tanpa API berbayar.
+The LLM provider can be swapped later (DeepSeek, Qwen, etc). For now
+it runs in mock mode so I can test without a paid API.
 
 ## Status
 
-- [x] dokumen contoh bengkel
-- [x] backend FastAPI dasar, baru ada endpoint `/` dan `/health`
-- [ ] ingest dokumen dan pencarian RAG
-- [ ] endpoint chat
-- [ ] booking dan dashboard admin
-- [ ] evaluasi pakai pertanyaan uji di `data/evaluasi/`
+- [x] sample workshop documents
+- [x] basic FastAPI backend, just `/` and `/health` for now
+- [ ] document ingest and RAG search
+- [ ] chat endpoint
+- [ ] booking and admin dashboard
+- [ ] evaluation with the test questions in `data/evaluasi/`
 
-Cara jalanin backend ada di `backend/README.md`.
+How to run the backend is in `backend/README.md`.
 
-## Catatan
+## Notes
 
-- Harga, jam buka, dan garansi harus dari dokumen. Bot tidak boleh
-  bikin angka sendiri.
-- Data pelanggan tidak masuk repo.
-- WhatsApp nanti pakai API resmi, bukan bot tidak resmi.
+- Prices, opening hours, and warranty info have to come from the
+  documents. The bot should never invent numbers.
+- Customer data does not go in this repo.
+- WhatsApp will use the official API, not an unofficial bot.
