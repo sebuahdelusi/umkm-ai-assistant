@@ -1,7 +1,8 @@
 # Backend
 
-FastAPI on Python 3.12. Right now it only has `/` and `/health`, the
-rest comes later.
+FastAPI on Python 3.12. So far it has `/`, `/health`, `/documents`
+(what is loaded), and `/search?q=...` (keyword search over the sample
+documents). Chat comes later.
 
 Run it from this folder:
 
@@ -30,7 +31,9 @@ Layout is pretty simple:
 app/
   main.py      creates the FastAPI app
   config.py    reads settings from .env
+  documents.py loads the .md files, splits and searches them
   api/
-    health.py  the / and /health endpoints
+    health.py    the / and /health endpoints
+    documents.py the /documents and /search endpoints
 tests/
 ```

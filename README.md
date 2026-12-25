@@ -28,8 +28,9 @@ it runs in mock mode so I can test without a paid API.
 ## Status
 
 - [x] sample workshop documents
-- [x] basic FastAPI backend, just `/` and `/health` for now
-- [ ] document ingest and RAG search
+- [x] basic FastAPI backend
+- [x] document ingest and keyword search (`/documents`, `/search`).
+  Embeddings and pgvector come later, search is keyword matching for now
 - [ ] chat endpoint
 - [ ] booking and admin dashboard
 - [ ] evaluation with the test questions in `data/evaluasi/`

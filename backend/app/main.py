@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
+from app.api.documents import router as documents_router
 from app.api.health import router as health_router
 from app.config import Settings, get_settings
 
@@ -34,6 +35,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Tes dapat menyuntikkan pengaturan sendiri lewat dependency ini.
     app.dependency_overrides[get_settings] = lambda: active_settings
     app.include_router(health_router)
+    app.include_router(documents_router)
 
     return app
 

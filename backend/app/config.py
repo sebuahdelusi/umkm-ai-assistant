@@ -31,6 +31,9 @@ class Settings(BaseSettings):
         "postgresql://umkm:umkm@localhost:5432/umkm_ai_assistant"
     )
 
+    # Folder with the business documents, relative to backend/.
+    documents_dir: str = "../data/contoh-bengkel"
+
     llm_provider: LlmProvider = "mock"
     llm_api_key: SecretStr | None = None
     llm_model: str = ""
