@@ -109,8 +109,9 @@ def search(chunks: list[Chunk], query: str, limit: int = 3) -> list[dict]:
         body_tokens = _tokens(chunk.text)
         score = sum(2 for token in query_tokens if token in heading_tokens)
         score += sum(body_tokens.count(token) for token in query_tokens)
+        matched = query_tokens & (heading_tokens | set(body_tokens))
         if score > 0:
-            scored.append((score, chunk))
+            scored.append((score, chunk, matched))
 
     scored.sort(key=lambda item: item[0], reverse=True)
     return [
@@ -119,6 +120,8 @@ def search(chunks: list[Chunk], query: str, limit: int = 3) -> list[dict]:
             "heading": chunk.heading,
             "text": chunk.text,
             "score": score,
+            "matched": sorted(matched),
+            "query_words": len(query_tokens),
         }
-        for score, chunk in scored[:limit]
+        for score, chunk, matched in scored[:limit]
     ]

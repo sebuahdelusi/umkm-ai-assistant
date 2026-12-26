@@ -31,7 +31,9 @@ it runs in mock mode so I can test without a paid API.
 - [x] basic FastAPI backend
 - [x] document ingest and keyword search (`/documents`, `/search`).
   Embeddings and pgvector come later, search is keyword matching for now
-- [ ] chat endpoint
+- [x] chat endpoint (`POST /chat`), still mock mode: it quotes the
+  best matching document section with its source, and hands off to
+  the admin when nothing matches. Real LLM comes later
 - [ ] booking and admin dashboard
 - [ ] evaluation with the test questions in `data/evaluasi/`
 
